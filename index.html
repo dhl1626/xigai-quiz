@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>习近平新时代中国特色社会主义思想概论 - 答题练习（5题型版）</title>
+    
+    <script src="questions-single.js"></script>
+    <script src="questions-multiple.js"></script>
+    <script src="questions-judge.js"></script>
+    <script src="questions-short.js"></script>
+    <script src="questions-essay.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .control-panel {
+            padding: 20px;
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .type-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .type-filter-label {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .type-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: 2px solid #cbd5e0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: white;
+            color: #4a5568;
+            user-select: none;
+        }
+
+        .type-chip:hover {
+            border-color: #a0aec0;
+            background: #edf2f7;
+        }
+
+        .type-chip.active {
+            color: white;
+            border-color: transparent;
+        }
+
+        .type-chip.active[data-type="single"] {
+            background: #4299e1;
+        }
+
+        .type-chip.active[data-type="multiple"] {
+            background: #9f7aea;
+        }
+
+        .type-chip.active[data-type="judge"] {
+            background: #ed8936;
+        }
+
+        .type-chip.active[data-type="short"] {
+            background: #48bb78;
+        }
+
+        .type-chip.active[data-type="essay"] {
+            background: #f56565;
+        }
+
+        .type-chip:not(.active) {
+            opacity: 0.55;
+        }
+
+        .type-chip .chip-count {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 1px 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .type-chip:not(.active) .chip-count {
+            background: #e2e8f0;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-purple {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .btn-pink {
+            background: #ed64a6;
+            color: white;
+        }
+
+        .question-area {
+            padding: 30px;
+        }
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #718096;
+        }
+
+        .question-number {
+            font-size: 16px;
+        }
+
+        .favorite-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .favorite-btn:hover {
+            background: #fef5e7;
+        }
+
+        .favorite-btn.active {
+            color: #ed8936;
+        }
+
+        .question-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge-single {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .badge-multiple {
+            background: #e9d8fd;
+            color: #553c9a;
+        }
+
+        .badge-judge {
+            background: #fef5e7;
+            color: #c05621;
+        }
+
+        .badge-short {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-essay {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .question-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .question-text .q-number {
+            font-weight: bold;
+            color: #4a5568;
+            margin-right: 8px;
+        }
+
+        .question-text .material-block {
+            background: #f7fafc;
+            border-left: 4px solid #cbd5e0;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 16px;
+            line-height: 1.8;
+            font-weight: 400;
+            color: #4a5568;
+        }
+
+        .question-text .question-label {
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f7fafc;
+            font-size: 16px;
+            line-height: 1.6;
+            word-break: break-word;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .option-item.selected {
+            background: #bee3f8;
+            border-color: #4299e1;
+            color: #2c5282;
+        }
+
+        .option-item.correct {
+            background: #c6f6d5;
+            border-color: #48bb78;
+            color: #22543d;
+        }
+
+        .option-item.incorrect {
+            background: #fed7d7;
+            border-color: #f56565;
+            color: #742a2a;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            color: #4a5568;
+            margin-right: 10px;
+            min-width: 24px;
+            display: inline-block;
+        }
+
+        .short-answer-area {
+            margin-top: 10px;
+        }
+
+        .short-answer-area textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .short-answer-area textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+        }
+
+        .short-answer-area .answer-hint {
+            margin-top: 10px;
+            padding: 12px 16px;
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 8px;
+            color: #22543d;
+            font-size: 14px;
+            display: none;
+        }
+
+        .short-answer-area .answer-hint.visible {
+            display: block;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .bottom-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f7fafc;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .checkbox-label:hover {
+            background: #edf2f7;
+        }
+
+        .answer-card {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            height: calc(100vh - 40px);
+            position: sticky;
+            top: 20px;
+            overflow-y: auto;
+        }
+
+        .answer-card h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .answer-card-toggle {
+            display: none;
+            width: 100%;
+            padding: 12px;
+            background: #4a5568;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .answer-card-toggle .toggle-arrow {
+            display: inline-block;
+            transition: transform 0.3s;
+            margin-left: 8px;
+        }
+
+        .answer-card-toggle .toggle-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 1200px) {
+            .answer-card-toggle {
+                display: block;
+            }
+
+            .answer-card-body {
+                display: none;
+            }
+
+            .answer-card-body.show {
+                display: block;
+            }
+        }
+
+        .card-section {
+            margin-bottom: 25px;
+        }
+
+        .card-section-title {
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-section-title .section-count {
+            font-size: 12px;
+            font-weight: normal;
+            color: #a0aec0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .card-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: #f7fafc;
+        }
+
+        .card-item:hover {
+            background: #edf2f7;
+            border-color: #a0aec0;
+        }
+
+        .card-item.current {
+            background: #4299e1;
+            color: white;
+            border-color: #4299e1;
+        }
+
+        .card-item.answered {
+            background: #c6f6d5;
+            border-color: #48bb78;
+            color: #22543d;
+        }
+
+        .card-item.correct {
+            background: #9ae6b4;
+            border-color: #48bb78;
+            color: #22543d;
+        }
+
+        .card-item.incorrect {
+            background: #fc8181;
+            border-color: #f56565;
+            color: white;
+        }
+
+        .card-item.single {
+            border-color: #90cdf4;
+        }
+
+        .card-item.multiple {
+            border-color: #d6bcfa;
+        }
+
+        .card-item.judge {
+            border-color: #fbd38d;
+        }
+
+        .card-item.short {
+            border-color: #9ae6b4;
+        }
+
+        .card-item.essay {
+            border-color: #feb2b2;
+        }
+
+        .card-section.hidden {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            color: #2d3748;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-total {
+            background: #ebf8ff;
+            color: #2c5282;
+        }
+
+        .stat-correct {
+            background: #f0fff4;
+            color: #22543d;
+        }
+
+        .stat-incorrect {
+            background: #fff5f5;
+            color: #742a2a;
+        }
+
+        .stat-score {
+            background: #faf5ff;
+            color: #553c9a;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+        }
+
+        .close-btn {
+            width: 100%;
+            padding: 15px;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .answer-card {
+                width: 100%;
+                height: auto;
+                position: static;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .control-panel {
+                padding: 15px;
+            }
+
+            .type-filter {
+                gap: 8px;
+            }
+
+            .type-chip {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+
+            .type-chip .chip-count {
+                font-size: 11px;
+                padding: 1px 6px;
+            }
+
+            .control-buttons {
+                flex-direction: row;
+                gap: 8px;
+            }
+
+            .control-buttons .btn {
+                flex: 1;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .question-area {
+                padding: 15px;
+            }
+
+            .question-info {
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .question-number {
+                font-size: 14px;
+            }
+
+            .question-text {
+                font-size: 16px;
+                line-height: 1.7;
+                margin-bottom: 20px;
+            }
+
+            .question-text .material-block {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+
+            .option-item {
+                padding: 14px 15px;
+                margin-bottom: 10px;
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .option-letter {
+                margin-right: 8px;
+                min-width: 20px;
+            }
+
+            .navigation-buttons {
+                gap: 10px;
+                margin-top: 20px;
+                padding-top: 15px;
+            }
+
+            .navigation-buttons .btn {
+                flex: 1;
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+
+            .bottom-controls {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 15px;
+            }
+
+            .bottom-controls .btn {
+                flex: 1;
+                min-width: 120px;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .checkbox-label {
+                width: 100%;
+                justify-content: center;
+                padding: 8px 12px;
+            }
+
+            .answer-card {
+                border-radius: 12px;
+                padding: 15px;
+            }
+
+            .answer-card h2 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+
+            .card-section {
+                margin-bottom: 15px;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(8, 1fr);
+                gap: 6px;
+            }
+
+            .card-item {
+                font-size: 12px;
+                border-radius: 4px;
+            }
+
+            .modal-content {
+                padding: 25px 20px;
+                border-radius: 12px;
+                width: 95%;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .favorite-btn {
+                padding: 6px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .header {
+                padding: 15px 12px;
+            }
+
+            .header h1 {
+                font-size: 17px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .control-panel {
+                padding: 12px;
+            }
+
+            .type-filter {
+                gap: 6px;
+            }
+
+            .type-chip {
+                padding: 5px 10px;
+                font-size: 12px;
+                border-radius: 16px;
+            }
+
+            .question-area {
+                padding: 12px;
+            }
+
+            .question-text {
+                font-size: 15px;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+            .option-item {
+                padding: 10px 12px;
+                margin-bottom: 8px;
+                font-size: 14px;
+            }
+
+            .navigation-buttons .btn {
+                padding: 10px 6px;
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 5px;
+            }
+
+            .card-item {
+                font-size: 11px;
+            }
+
+            .favorite-btn {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+
+            .question-type-badge {
+                font-size: 11px;
+                padding: 3px 8px;
+                margin-left: 6px;
+            }
+
+            .short-answer-area textarea {
+                min-height: 100px;
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .control-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .control-buttons .btn {
+                width: 100%;
+            }
+
+            .bottom-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .bottom-controls .btn {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .question-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            .stat-number {
+                font-size: 22px;
+            }
+
+            .result-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1>习近平新时代中国特色社会主义思想概论</h1>
+                <p>期末练习题库</p>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <label for="chapterSelect">选择章节：</label>
+                    <select id="chapterSelect">
+                        <option value="all">全部章节</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <span class="type-filter-label">题型筛选：</span>
+                    <div class="type-filter" id="typeFilter">
+                        <span class="type-chip active" data-type="single" onclick="toggleTypeFilter('single')">
+                            单选题 <span class="chip-count" id="countSingle">0</span>
+                        </span>
+                        <span class="type-chip" data-type="multiple" onclick="toggleTypeFilter('multiple')">
+                            多选题 <span class="chip-count" id="countMultiple">0</span>
+                        </span>
+                        <span class="type-chip" data-type="judge" onclick="toggleTypeFilter('judge')">
+                            判断题 <span class="chip-count" id="countJudge">0</span>
+                        </span>
+                        <span class="type-chip" data-type="short" onclick="toggleTypeFilter('short')">
+                            简答题 <span class="chip-count" id="countShort">0</span>
+                        </span>
+                        <span class="type-chip" data-type="essay" onclick="toggleTypeFilter('essay')">
+                            论述题 <span class="chip-count" id="countEssay">0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="btn btn-pink" onclick="showFavorites()">我的收藏</button>
+                    <button class="btn btn-warning" onclick="randomTest()">随机组卷</button>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <div class="question-info">
+                    <span class="question-number" id="questionNumber">第 1 题 / 共 0 题</span>
+                    <div>
+                        <span class="favorite-btn" id="favoriteBtn" onclick="toggleFavorite()">
+                            <span>☆</span>
+                            <span>收藏</span>
+                        </span>
+                        <span class="question-type-badge badge-single" id="typeBadge">单选</span>
+                    </div>
+                </div>
+
+                <div class="question-text" id="questionText">
+                    请选择题库和章节开始答题
+                </div>
+
+                <ul class="options-list" id="optionsList">
+                </ul>
+
+                <div class="short-answer-area" id="shortAnswerArea" style="display:none;">
+                    <textarea id="shortAnswerInput" placeholder="在此输入你的答案..."></textarea>
+                    <div class="answer-hint" id="answerHint"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-primary" onclick="previousQuestion()">上一题</button>
+                    <button class="btn btn-success" onclick="submitAnswer()">提交答案</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()">下一题</button>
+                </div>
+            </div>
+
+            <div class="bottom-controls">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoNext">
+                    <span>答对自动下一题</span>
+                </label>
+                <button class="btn btn-danger" onclick="resetProgress()">重置答题记录</button>
+                <button class="btn btn-purple" onclick="previewAll()">全卷预览</button>
+            </div>
+        </div>
+
+        <div class="answer-card">
+            <button class="answer-card-toggle" onclick="toggleAnswerCard()">
+                答题卡 <span class="toggle-arrow" id="toggleArrow">▼</span>
+            </button>
+            <div class="answer-card-body" id="answerCardBody">
+                <h2>答题卡</h2>
+                
+                <div class="card-section" id="cardSectionSingle">
+                <div class="card-section-title">单选题 <span class="section-count" id="sectionCountSingle"></span></div>
+                <div class="card-grid" id="singleChoiceGrid"></div>
+            </div>
+
+            <div class="card-section" id="cardSectionMultiple">
+                <div class="card-section-title">多选题 <span class="section-count" id="sectionCountMultiple"></span></div>
+                <div class="card-grid" id="multipleChoiceGrid"></div>
+            </div>
+
+            <div class="card-section" id="cardSectionJudge">
+                <div class="card-section-title">判断题 <span class="section-count" id="sectionCountJudge"></span></div>
+                <div class="card-grid" id="judgeGrid"></div>
+            </div>
+
+            <div class="card-section" id="cardSectionShort">
+                <div class="card-section-title">简答题 <span class="section-count" id="sectionCountShort"></span></div>
+                <div class="card-grid" id="shortGrid"></div>
+            </div>
+
+            <div class="card-section" id="cardSectionEssay">
+                <div class="card-section-title">论述题 <span class="section-count" id="sectionCountEssay"></span></div>
+                <div class="card-grid" id="essayGrid"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>答题结果</h2>
+            </div>
+            <div class="result-stats">
+                <div class="stat-item stat-total">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">总题数</div>
+                </div>
+                <div class="stat-item stat-correct">
+                    <div class="stat-number" id="correctCount">0</div>
+                    <div class="stat-label">正确</div>
+                </div>
+                <div class="stat-item stat-incorrect">
+                    <div class="stat-number" id="incorrectCount">0</div>
+                    <div class="stat-label">错误</div>
+                </div>
+                <div class="stat-item stat-score">
+                    <div class="stat-number" id="scorePercent">0%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        let allQuestions = {
+            single: [],
+            multiple: [],
+            judge: [],
+            short: [],
+            essay: []
+        };
+
+        let activeTypes = new Set(['single']);
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let submittedQuestions = new Set();
+
+        window.onload = function() {
+            loadAllQuestions();
+        };
+
+        function loadAllQuestions() {
+            try {
+                const requiredFiles = [
+                    { name: 'single', var: 'singleQuestions' },
+                    { name: 'multiple', var: 'multipleQuestions' },
+                    { name: 'judge', var: 'judgeQuestions' },
+                    { name: 'short', var: 'shortQuestions' },
+                    { name: 'essay', var: 'essayQuestions' }
+                ];
+                
+                for (const file of requiredFiles) {
+                    if (typeof window[file.var] === 'undefined') {
+                        throw new Error(`${file.var} 未加载`);
+                    }
+                }
+                
+                allQuestions.single = window.singleQuestions || [];
+                allQuestions.multiple = window.multipleQuestions || [];
+                allQuestions.judge = window.judgeQuestions || [];
+                allQuestions.short = window.shortQuestions || [];
+                allQuestions.essay = window.essayQuestions || [];
+                
+                updateTypeChipCounts();
+                updateChapterSelect();
+                applyFilters();
+                
+            } catch (error) {
+                console.error('加载题库失败！', error);
+                alert('加载题库失败！请确保 questions-single.js 等5个JS文件存在。\n\n错误信息：' + error.message);
+            }
+        }
+
+        function updateTypeChipCounts() {
+            document.getElementById('countSingle').textContent = allQuestions.single.length;
+            document.getElementById('countMultiple').textContent = allQuestions.multiple.length;
+            document.getElementById('countJudge').textContent = allQuestions.judge.length;
+            document.getElementById('countShort').textContent = allQuestions.short.length;
+            document.getElementById('countEssay').textContent = allQuestions.essay.length;
+        }
+
+        function toggleTypeFilter(type) {
+            activeTypes.clear();
+            activeTypes.add(type);
+            updateTypeChipUI();
+            applyFilters();
+        }
+
+        function updateTypeChipUI() {
+            document.querySelectorAll('.type-chip').forEach(chip => {
+                const type = chip.getAttribute('data-type');
+                if (activeTypes.has(type)) {
+                    chip.classList.add('active');
+                } else {
+                    chip.classList.remove('active');
+                }
+            });
+        }
+
+        function applyFilters() {
+            const chapter = document.getElementById('chapterSelect').value;
+            
+            currentQuestions = [];
+            
+            const typeOrder = ['single', 'multiple', 'judge', 'short', 'essay'];
+            for (const type of typeOrder) {
+                if (!activeTypes.has(type)) continue;
+                let pool = allQuestions[type];
+                if (chapter !== 'all') {
+                    pool = pool.filter(q => q.chapter === chapter);
+                }
+                currentQuestions.push(...pool.map((q, i) => ({...q})));
+            }
+            
+            currentIndex = 0;
+            displayQuestion();
+            updateAnswerCard();
+        }
+
+        function updateChapterSelect() {
+            const chapters = new Set();
+            Object.values(allQuestions).flat().forEach(q => {
+                chapters.add(q.chapter);
+            });
+
+            const select = document.getElementById('chapterSelect');
+            const existingValues = Array.from(select.options).map(o => o.value);
+            
+            chapters.forEach(chapter => {
+                if (!existingValues.includes(chapter)) {
+                    const option = document.createElement('option');
+                    option.value = chapter;
+                    option.textContent = chapter;
+                    select.appendChild(option);
+                }
+            });
+
+            select.onchange = function() {
+                applyFilters();
+            };
+        }
+
+        function parseOptionText(option) {
+            if (typeof option === 'string') {
+                const match = option.match(/^([A-F])[\.、．\s]\s*(.+)$/);
+                if (match) {
+                    return { letter: match[1], text: match[2] };
+                }
+            }
+            return { letter: '?', text: option };
+        }
+
+        function displayQuestion() {
+            if (currentQuestions.length === 0) {
+                document.getElementById('questionText').textContent = '请选择题型和章节开始答题';
+                document.getElementById('questionNumber').textContent = '第 0 题 / 共 0 题';
+                document.getElementById('optionsList').innerHTML = '';
+                document.getElementById('shortAnswerArea').style.display = 'none';
+                return;
+            }
+
+            const question = currentQuestions[currentIndex];
+            
+            document.getElementById('questionNumber').textContent = 
+                `第 ${currentIndex + 1} 题 / 共 ${currentQuestions.length} 题`;
+
+            const badge = document.getElementById('typeBadge');
+            const typeMap = {
+                single:  { text: '单选', cls: 'badge-single' },
+                multiple: { text: '多选', cls: 'badge-multiple' },
+                judge:   { text: '判断', cls: 'badge-judge' },
+                short:   { text: '简答', cls: 'badge-short' },
+                essay:   { text: '论述', cls: 'badge-essay' }
+            };
+            const tm = typeMap[question.type] || typeMap.single;
+            badge.textContent = tm.text;
+            badge.className = 'question-type-badge ' + tm.cls;
+
+            const favBtn = document.getElementById('favoriteBtn');
+            if (favorites.some(f => f.type === question.type && f.number === question.number)) {
+                favBtn.classList.add('active');
+                favBtn.querySelector('span:first-child').textContent = '★';
+            } else {
+                favBtn.classList.remove('active');
+                favBtn.querySelector('span:first-child').textContent = '☆';
+            }
+
+            const optionsList = document.getElementById('optionsList');
+            const shortArea = document.getElementById('shortAnswerArea');
+            optionsList.innerHTML = '';
+            shortArea.style.display = 'none';
+
+            if (question.type === 'essay') {
+                let html = '';
+                if (question.material) {
+                    html += `<div class="material-block">${question.material}</div>`;
+                }
+                if (question.question) {
+                    html += `<span class="question-label">${question.question}</span>`;
+                }
+                if (!html) {
+                    html = question.question || question.material || '';
+                }
+                document.getElementById('questionText').innerHTML = 
+                    `<span class="q-number">${getDisplayNumber(question)}.</span>${html}`;
+                
+                shortArea.style.display = 'block';
+                const key = getAnswerKey(question);
+                const saved = userAnswers[key];
+                document.getElementById('shortAnswerInput').value = saved || '';
+                document.getElementById('shortAnswerInput').oninput = function() {
+                    userAnswers[getAnswerKey(question)] = this.value;
+                };
+                document.getElementById('answerHint').classList.remove('visible');
+            } else if (question.type === 'short') {
+                document.getElementById('questionText').innerHTML = 
+                    `<span class="q-number">${getDisplayNumber(question)}.</span>${question.question}`;
+                
+                shortArea.style.display = 'block';
+                const key = getAnswerKey(question);
+                const saved = userAnswers[key];
+                document.getElementById('shortAnswerInput').value = saved || '';
+                document.getElementById('shortAnswerInput').oninput = function() {
+                    userAnswers[getAnswerKey(question)] = this.value;
+                };
+                document.getElementById('answerHint').classList.remove('visible');
+            } else {
+                document.getElementById('questionText').innerHTML = 
+                    `<span class="q-number">${getDisplayNumber(question)}.</span>${question.question}`;
+
+                if (question.type === 'judge') {
+                    ['√', '×'].forEach((option, idx) => {
+                        const li = document.createElement('li');
+                        li.className = 'option-item';
+                        li.textContent = option === '√' ? '正确' : '错误';
+                        li.onclick = () => selectOption(option);
+                        
+                        if (userAnswers[getAnswerKey(question)] === option) {
+                            li.classList.add('selected');
+                        }
+                        
+                        optionsList.appendChild(li);
+                    });
+                } else {
+                    question.options.forEach((option, index) => {
+                        const parsed = parseOptionText(option);
+                        const li = document.createElement('li');
+                        li.className = 'option-item';
+                        li.innerHTML = `<span class="option-letter">${parsed.letter}.</span>${parsed.text}`;
+                        li.onclick = () => selectOption(parsed.letter);
+                        
+                        if (userAnswers[getAnswerKey(question)]?.includes(parsed.letter)) {
+                            li.classList.add('selected');
+                        }
+                        
+                        optionsList.appendChild(li);
+                    });
+                }
+            }
+
+            if (submittedQuestions.has(getAnswerKey(question))) {
+                showCorrectAnswer(question);
+            }
+
+            updateAnswerCardHighlight();
+        }
+
+        function selectOption(option) {
+            const question = currentQuestions[currentIndex];
+            const key = getAnswerKey(question);
+
+            if (question.type === 'multiple') {
+                if (!userAnswers[key]) {
+                    userAnswers[key] = '';
+                }
+                
+                if (userAnswers[key].includes(option)) {
+                    userAnswers[key] = userAnswers[key].replace(option, '');
+                } else {
+                    userAnswers[key] += option;
+                }
+            } else {
+                userAnswers[key] = option;
+            }
+
+            displayQuestion();
+            updateAnswerCard();
+        }
+
+        function getDisplayNumber(question) {
+            return question.displayNumber || question.number;
+        }
+
+        function getAnswerKey(question) {
+            return `${question.type}_${question.number}_${question.chapter || ''}`;
+        }
+
+        function showCorrectAnswer(question) {
+            const key = getAnswerKey(question);
+            const userAnswer = userAnswers[key] || '';
+            const correctAnswer = question.answer;
+
+            if (question.type === 'short' || question.type === 'essay') {
+                const hint = document.getElementById('answerHint');
+                hint.textContent = '参考答案：此题为开放性题目，请自行对照教材检查。';
+                hint.classList.add('visible');
+                return;
+            }
+
+            const options = document.querySelectorAll('.option-item');
+            options.forEach((optionEl, index) => {
+                const optionLetter = question.type === 'judge' 
+                    ? (index === 0 ? '√' : '×')
+                    : parseOptionText(question.options[index]).letter;
+
+                if (correctAnswer.includes(optionLetter)) {
+                    optionEl.classList.add('correct');
+                }
+                
+                if (userAnswer.includes(optionLetter) && !correctAnswer.includes(optionLetter)) {
+                    optionEl.classList.add('incorrect');
+                }
+            });
+        }
+
+        function previousQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                displayQuestion();
+            } else {
+                alert('已经是第一题了！');
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                displayQuestion();
+            } else {
+                alert('已经是最后一题了！');
+            }
+        }
+
+        function submitAnswer() {
+            const question = currentQuestions[currentIndex];
+            const key = getAnswerKey(question);
+            
+            if (question.type === 'short' || question.type === 'essay') {
+                submittedQuestions.add(key);
+                showCorrectAnswer(question);
+                return;
+            }
+
+            if (!userAnswers[key]) {
+                alert('请先选择答案！');
+                return;
+            }
+
+            submittedQuestions.add(key);
+            
+            const userAns = userAnswers[key].split('').sort().join('');
+            const correctAns = question.answer.split('').sort().join('');
+            const isCorrect = userAns === correctAns;
+            
+            if (isCorrect && document.getElementById('autoNext').checked) {
+                setTimeout(() => {
+                    if (currentIndex < currentQuestions.length - 1) {
+                        nextQuestion();
+                    }
+                }, 500);
+            }
+
+            displayQuestion();
+            updateAnswerCard();
+        }
+
+        function toggleFavorite() {
+            const question = currentQuestions[currentIndex];
+            const index = favorites.findIndex(f => 
+                f.type === question.type && f.number === question.number
+            );
+
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push({
+                    type: question.type,
+                    number: question.number,
+                    question: question.question,
+                    options: question.options,
+                    answer: question.answer,
+                    chapter: question.chapter,
+                    material: question.material
+                });
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            displayQuestion();
+        }
+
+        function showFavorites() {
+            if (favorites.length === 0) {
+                alert('暂无收藏题目！');
+                return;
+            }
+
+            currentQuestions = favorites.map((q, i) => ({...q}));
+            currentIndex = 0;
+            displayQuestion();
+            updateAnswerCard();
+        }
+
+        function randomTest() {
+            let pool = [];
+            const typeOrder = ['single', 'multiple', 'judge', 'short', 'essay'];
+            for (const type of typeOrder) {
+                if (!activeTypes.has(type)) continue;
+                pool.push(...allQuestions[type]);
+            }
+
+            if (pool.length === 0) {
+                alert('请至少选择一种题型！');
+                return;
+            }
+
+            const totalQuestions = Math.min(50, pool.length);
+            const shuffled = pool.sort(() => Math.random() - 0.5);
+
+            currentQuestions = shuffled.slice(0, totalQuestions).map((q, i) => ({...q}));
+            currentIndex = 0;
+            submittedQuestions.clear();
+            
+            displayQuestion();
+            updateAnswerCard();
+            alert(`已随机生成 ${totalQuestions} 道题的试卷！`);
+        }
+
+        function resetProgress() {
+            if (confirm('确定要清空所有答题记录吗？')) {
+                userAnswers = {};
+                submittedQuestions.clear();
+                displayQuestion();
+                updateAnswerCard();
+            }
+        }
+
+        function previewAll() {
+            let content = '<h2>全卷预览</h2>';
+            
+            const sections = [
+                { key: 'single', title: '单选题', show: activeTypes.has('single') },
+                { key: 'multiple', title: '多选题', show: activeTypes.has('multiple') },
+                { key: 'judge', title: '判断题', show: activeTypes.has('judge') },
+                { key: 'short', title: '简答题', show: activeTypes.has('short') },
+                { key: 'essay', title: '论述题', show: activeTypes.has('essay') }
+            ];
+
+            for (const sec of sections) {
+                if (!sec.show || allQuestions[sec.key].length === 0) continue;
+                content += `<h3>${sec.title}（${allQuestions[sec.key].length}题）</h3><ol>`;
+                allQuestions[sec.key].forEach(q => {
+                    if (sec.key === 'essay') {
+                        content += `<li>${q.number}. ${q.material || ''} ${q.question || ''}</li>`;
+                    } else if (sec.key === 'short') {
+                        content += `<li>${q.number}. ${q.question}</li>`;
+                    } else if (sec.key === 'judge') {
+                        content += `<li>${q.number}. ${q.question} — 答案：${q.answer === '√' ? '正确' : '错误'}</li>`;
+                    } else {
+                        content += `<li>${q.number}. ${q.question}<br>`;
+                        q.options.forEach(opt => {
+                            const parsed = parseOptionText(opt);
+                            content += `${parsed.letter}. ${parsed.text}&nbsp;&nbsp;`;
+                        });
+                        content += `<br>答案：${q.answer}</li>`;
+                    }
+                });
+                content += '</ol>';
+            }
+
+            const modal = document.getElementById('resultModal');
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.innerHTML = content + '<button class="close-btn" onclick="closeModal()">关闭</button>';
+            modal.classList.add('show');
+        }
+
+        function updateAnswerCard() {
+            const sections = [
+                { gridId: 'singleChoiceGrid', sectionId: 'cardSectionSingle', countId: 'sectionCountSingle', type: 'single', data: allQuestions.single },
+                { gridId: 'multipleChoiceGrid', sectionId: 'cardSectionMultiple', countId: 'sectionCountMultiple', type: 'multiple', data: allQuestions.multiple },
+                { gridId: 'judgeGrid', sectionId: 'cardSectionJudge', countId: 'sectionCountJudge', type: 'judge', data: allQuestions.judge },
+                { gridId: 'shortGrid', sectionId: 'cardSectionShort', countId: 'sectionCountShort', type: 'short', data: allQuestions.short },
+                { gridId: 'essayGrid', sectionId: 'cardSectionEssay', countId: 'sectionCountEssay', type: 'essay', data: allQuestions.essay }
+            ];
+
+            for (const sec of sections) {
+                const sectionEl = document.getElementById(sec.sectionId);
+                if (activeTypes.has(sec.type)) {
+                    sectionEl.classList.remove('hidden');
+                } else {
+                    sectionEl.classList.add('hidden');
+                    continue;
+                }
+
+                const chapter = document.getElementById('chapterSelect').value;
+                let filteredData = sec.data;
+                if (chapter !== 'all') {
+                    filteredData = sec.data.filter(q => q.chapter === chapter);
+                }
+
+                document.getElementById(sec.countId).textContent = `(${filteredData.length})`;
+                updateCardGrid(sec.gridId, filteredData, sec.type);
+            }
+        }
+
+        function updateCardGrid(gridId, questions, type) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = '';
+
+            questions.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = `card-item ${type}`;
+                item.textContent = getDisplayNumber(q);
+                item.onclick = () => jumpToQuestion(type, q.number);
+
+                const key = getAnswerKey(q);
+                
+                if (currentQuestions[currentIndex]?.type === type && 
+                    currentQuestions[currentIndex]?.number === q.number) {
+                    item.classList.add('current');
+                }
+                else if (submittedQuestions.has(key)) {
+                    const ua = userAnswers[key] || '';
+                    const ca = q.answer || '';
+                    if (type === 'short' || type === 'essay') {
+                        if (ua.trim().length > 0) item.classList.add('answered');
+                    } else if (ua.split('').sort().join('') === ca.split('').sort().join('')) {
+                        item.classList.add('correct');
+                    } else {
+                        item.classList.add('incorrect');
+                    }
+                }
+                else if (userAnswers[key]) {
+                    item.classList.add('answered');
+                }
+
+                grid.appendChild(item);
+            });
+        }
+
+        function updateAnswerCardHighlight() {
+            updateAnswerCard();
+        }
+
+        function jumpToQuestion(type, number) {
+            const index = currentQuestions.findIndex(q => 
+                q.type === type && q.number === number
+            );
+
+            if (index !== -1) {
+                currentIndex = index;
+                displayQuestion();
+            } else {
+                const chapter = document.getElementById('chapterSelect').value;
+                let pool = allQuestions[type];
+                if (chapter !== 'all') {
+                    pool = pool.filter(q => q.chapter === chapter);
+                }
+                const exists = pool.some(q => q.number === number);
+                if (exists && !activeTypes.has(type)) {
+                    activeTypes.add(type);
+                    updateTypeChipUI();
+                    applyFilters();
+                    const newIndex = currentQuestions.findIndex(q => 
+                        q.type === type && q.number === number
+                    );
+                    if (newIndex !== -1) {
+                        currentIndex = newIndex;
+                        displayQuestion();
+                    }
+                }
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+        }
+
+        function toggleAnswerCard() {
+            const body = document.getElementById('answerCardBody');
+            const arrow = document.getElementById('toggleArrow');
+            body.classList.toggle('show');
+            arrow.classList.toggle('open');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+            
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                previousQuestion();
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                nextQuestion();
+            } else if (e.key === 'Enter') {
+                submitAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
